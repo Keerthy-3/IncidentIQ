@@ -6,8 +6,8 @@
       "framework": "vite"
     },
     "backend": {
-      "root": ".",
-      "entrypoint": "backend/main.py"
+      "root": "backend/",
+      "entrypoint": "main:app"
     }
   },
   "rewrites": [

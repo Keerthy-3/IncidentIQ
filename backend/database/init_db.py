@@ -13,7 +13,9 @@ from backend.models.models import (
     VerifiedResolution,
 )
 
-SAMPLE_DATA_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "sample_incidents.json"
+_BACKEND_SAMPLE_PATH = Path(__file__).resolve().parent.parent / "data" / "sample_incidents.json"
+_ROOT_SAMPLE_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "sample_incidents.json"
+SAMPLE_DATA_PATH = _ROOT_SAMPLE_PATH if _ROOT_SAMPLE_PATH.exists() else _BACKEND_SAMPLE_PATH
 
 
 DEFAULT_RUNBOOKS = [
