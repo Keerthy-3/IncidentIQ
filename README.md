@@ -147,33 +147,4 @@ Click **Run Demo Scenario** in the top navigation bar:
 ---
 
 ## Production Deployment (Vercel Full-Stack + Neon PostgreSQL)
-
-IncidentIQ is configured via `vercel.json` (Vercel Services) to deploy both the **React/Vite frontend** and the **Python FastAPI backend** under a single Vercel project and public URL.
-
-### 1. Database Setup (Neon PostgreSQL)
-- Local development defaults to SQLite (`DATABASE_URL=sqlite:///./incidentiq.db`).
-- For production on Vercel, provision a **Neon PostgreSQL** database (e.g., via Vercel Marketplace) and set `DATABASE_URL` to the Neon connection string (`postgresql://...?sslmode=require`).
-- Database tables and initial demonstration runbooks/incidents are seeded idempotently on startup.
-
-### 2. Required Production Environment Variables
-Configure these in **Vercel Project Settings → Environment Variables**:
-- `APP_ENV=production`
-- `APP_ACCESS_KEY` — Shared workspace passcode for protecting incident creation/modification, resolution confirmation, memory retention, and settings
-- `DATABASE_URL` — Neon PostgreSQL connection string
-- `GROQ_API_KEY` — Groq API key
-- `GROQ_MODEL` — e.g., `openai/gpt-oss-120b`
-- `GROQ_FALLBACK_MODEL` — e.g., `qwen/qwen3-32b`
-- `HINDSIGHT_API_KEY` — Hindsight Cloud API key
-- `HINDSIGHT_BASE_URL` — `https://api.hindsight.vectorize.io`
-- `HINDSIGHT_BANK_ID` — e.g., `incidentiq-production-memory`
-
-### 3. Deploy
-Connect the GitHub repository in Vercel or run `vercel --prod` from the project root.
-
----
-
-## Security Considerations
-- Secrets are loaded strictly from `.env` / Vercel environment variables on the backend and never exposed to the frontend.
-- When `APP_ACCESS_KEY` is configured (required in production), mutating endpoints (incidents, resolutions, Hindsight memory retention, runbooks, demo actions) and `/api/settings` require authentication via the **Unlock Workspace** modal (`HttpOnly` signed session cookie) or `X-Access-Key` / `Authorization: Bearer` header.
-- AI recommendations are advisory and reversible; production commands are never auto-executed.
-- Only engineer-confirmed resolutions are retained in Hindsight memory.
+https://incidentiq-8d9pwef8a-keerthy2608-1653s-projects.vercel.app/
